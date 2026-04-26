@@ -1,0 +1,40 @@
+---
+- name: Manage system services
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Gather current service facts
+      ansible.builtin.service_facts:
+
+    - name: Manage service state
+      block:
+        - name: Check if cron is running
+          ansible.builtin.debug:
+            msg: "Cron status is {{ ansible_facts.services['cron.service'].state }}"
+          when: "'cron.service' in ansible_facts.services"
+
+        - name: Ensure cron is started
+          ansible.builtin.service:
+            name: cron
+            state: started
+          register: service_result
+
+        - name: Report that service was started
+          ansible.builtin.debug:
+            msg: "The service was stopped, so I started it."
+          when: service_result.changed
+
+        - name: Report that service was already running
+          ansible.builtin.debug:
+            msg: "The service was already running. No action needed."
+          when: not service_result.changed
+
+      rescue:
+        - name: Log error if service management fails
+          ansible.builtin.fail:
+            msg: "CRITICAL: Could not manage the service. Please check system logs."
+
+## ansible-playbook playbooks/manage_service.yml --ask-become-pass  (if you need to provide sudo password)

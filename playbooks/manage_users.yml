@@ -1,0 +1,23 @@
+---
+- name: Process user list from CSV
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Read user data from CSV
+      community.general.read_csv:
+        path: ../data/users.csv
+      register: csv_data
+
+    - name: Debug individual user entries
+      ansible.builtin.debug:
+        msg: "Procesando usuario {{ item.name }} del departamento {{ item.department }}"
+      loop: "{{ csv_data.list }}"
+
+    - name: Create working directories for users
+      ansible.builtin.file:
+        path: "/tmp/{{ item.name }}_workdir"
+        state: directory
+        mode: '0755'
+      loop: "{{ csv_data.list }}"

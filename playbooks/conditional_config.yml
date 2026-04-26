@@ -1,0 +1,25 @@
+---
+- name: Conditional setup based on OS
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  tasks:
+    - name: Check OS distribution
+      ansible.builtin.debug:
+        msg: "Detected OS: {{ ansible_facts.distribution }} - Family: {{ ansible_facts.os_family }}"
+
+    - name: Run task for Debian-based systems
+      ansible.builtin.debug:
+        msg: "This is a Debian-based system (apt will be used here)"
+      when: ansible_facts.os_family == "Debian"
+
+    - name: Run task for RedHat-based systems
+      ansible.builtin.debug:
+        msg: "This is a RedHat-based system (yum/dnf will be used here)"
+      when: ansible_facts.os_family == "RedHat"
+
+    - name: Run task for Unknown systems
+      ansible.builtin.debug:
+        msg: "OS not detected or not supported"
+      when: ansible_facts.os_family not in ["Debian", "RedHat"]

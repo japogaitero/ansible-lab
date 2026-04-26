@@ -1,0 +1,7 @@
+# requirements.yml
+collections:
+  - name: community.general
+
+
+## Command to execute 
+## ansible-galaxy install -r requirements.yml

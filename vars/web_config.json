@@ -1,0 +1,8 @@
+{
+  "server": {
+    "name": "production-web",
+    "domain": "api.myapp.com",
+    "port": 8080,
+    "max_connections": 500
+  }
+}

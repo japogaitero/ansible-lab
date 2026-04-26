@@ -1,0 +1,33 @@
+# Virtual environments
+venv/
+.venv/
+**/venv/
+
+# Editor configuration folders
+.vscode/
+.idea/
+*.swp
+
+# Ansible files and Logs
+*.retry
+*.log
+.ansible/
+.cache/
+# Ignore galaxy role dependencies if you ever install them locally
+roles/
+collections/
+
+# Secrets and Environments
+.env
+secrets.yml
+*.vault
+*.pem
+*.key
+
+# System files and Archives
+.DS_Store
+__pycache__/
+*.tar.gz
+*.zip
+
+

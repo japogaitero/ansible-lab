@@ -1,0 +1,4 @@
+name,department,shell
+victor,devops,/bin/bash
+ana,frontend,/bin/zsh
+pedro,backend,/bin/bash

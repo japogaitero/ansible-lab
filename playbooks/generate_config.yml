@@ -1,0 +1,23 @@
+---
+- name: Generate config file from JSON data
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    json_source: "{{ playbook_dir }}/../vars/web_config.json"
+    template_source: "{{ playbook_dir }}/../templates/web_config.conf.j2"
+    dest_path: "{{ playbook_dir }}/../data/generated_web_config.conf"
+
+  tasks:
+    - name: Load JSON configuration
+      ansible.builtin.include_vars:
+        file: "{{ json_source }}"
+        name: config_data
+
+    - name: Generate config file from template
+      ansible.builtin.template:
+        src: "{{ template_source }}"
+        dest: "{{ dest_path }}"
+        mode: '0644'
+      vars:
+        server: "{{ config_data.server }}"

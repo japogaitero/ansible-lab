@@ -1,0 +1,18 @@
+---
+- name: Variable Priority Test
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  # Default vars
+  vars:
+    app_environment: "development"
+    max_retries: 3
+
+  tasks:
+    - name: Show current configuration
+      ansible.builtin.debug:
+        msg: "Environment is {{ app_environment }} and max retries is {{ max_retries }}"
+
+
+## ansible-playbook playbooks/config_priority.yml -e "app_environment=production" -e "max_retries=10"

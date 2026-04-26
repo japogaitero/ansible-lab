@@ -1,0 +1,17 @@
+---
+- name: Remove user working directories
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Read user data from CSV (to know what to delete)
+      community.general.read_csv:
+        path: ../data/users.csv
+      register: csv_data
+
+    - name: Remove working directories
+      ansible.builtin.file:
+        path: "/tmp/{{ item.name }}_workdir"
+        state: absent
+      loop: "{{ csv_data.list }}"
